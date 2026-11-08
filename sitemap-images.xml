@@ -3,6 +3,11 @@
   <url>
     <loc>https://www.gonzalobuilds.com/</loc>
     <image:image>
+      <image:loc>https://www.gonzalobuilds.com/assets/Self_Righting_Robot_2026/hero-demo.webp</image:loc>
+      <image:title>Gonzalo demonstrating the self-righting robot on a laptop held as a platform</image:title>
+      <image:caption>Gonzalo demonstrating the self-righting robot on a laptop held as a platform</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://www.gonzalobuilds.com/assets/Home/Home_13.webp</image:loc>
       <image:title>Submarine Gen I: Amy (2015-2016) — project thumbnail</image:title>
       <image:caption>Submarine Gen I: Amy (2015-2016) — project thumbnail</image:caption>
@@ -1652,6 +1657,29 @@
       <image:loc>https://www.gonzalobuilds.com/assets/Wingsuit_Propulsion_2022/Wingsuit_Propulsion_2022_2.webp</image:loc>
       <image:title>Wingsuit Propulsion (2022) — project photo 2</image:title>
       <image:caption>Wingsuit Propulsion (2022) — project photo 2</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.gonzalobuilds.com/pages/Self_Righting_Robot_2026.html</loc>
+    <image:image>
+      <image:loc>https://www.gonzalobuilds.com/assets/Self_Righting_Robot_2026/v1-exposed-electronics.webp</image:loc>
+      <image:title>V1: white printed two-servo arm with battery, controller and loose wiring on the exposed base</image:title>
+      <image:caption>V1: white printed two-servo arm with battery, controller and loose wiring on the exposed base</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gonzalobuilds.com/assets/Self_Righting_Robot_2026/v2-enclosed-robot.webp</image:loc>
+      <image:title>V2: the assembled two-servo robot with its electronics enclosed inside a compact white base and accessible USB-C port</image:title>
+      <image:caption>V2: the assembled two-servo robot with its electronics enclosed inside a compact white base and accessible USB-C port</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gonzalobuilds.com/assets/Self_Righting_Robot_2026/enclosure-first-fit.webp</image:loc>
+      <image:title>Early enclosure fit check with a Seeed XIAO board, Pololu switch and LiPo battery placed inside the printed shell</image:title>
+      <image:caption>Early enclosure fit check with a Seeed XIAO board, Pololu switch and LiPo battery placed inside the printed shell</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.gonzalobuilds.com/assets/Self_Righting_Robot_2026/enclosure-iterations.webp</image:loc>
+      <image:title>Two printed enclosure revisions side by side on the workbench, showing changes to the shell and servo-mount lid</image:title>
+      <image:caption>Two printed enclosure revisions side by side on the workbench, showing changes to the shell and servo-mount lid</image:caption>
     </image:image>
   </url>
 </urlset>

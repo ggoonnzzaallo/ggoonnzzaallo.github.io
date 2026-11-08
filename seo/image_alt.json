@@ -1615,6 +1615,31 @@
       "alt": "Wingsuit Propulsion (2022) — project photo 2",
       "page": "pages/Wingsuit_Propulsion_2022.html",
       "source": "fallback"
+    },
+    "assets/Self_Righting_Robot_2026/hero-demo.webp": {
+      "alt": "Gonzalo demonstrating the self-righting robot on a laptop held as a platform",
+      "page": "index.html",
+      "source": "index_card"
+    },
+    "assets/Self_Righting_Robot_2026/v1-exposed-electronics.webp": {
+      "alt": "V1: white printed two-servo arm with battery, controller and loose wiring on the exposed base",
+      "page": "pages/Self_Righting_Robot_2026.html",
+      "source": "page_image"
+    },
+    "assets/Self_Righting_Robot_2026/v2-enclosed-robot.webp": {
+      "alt": "V2: the assembled two-servo robot with its electronics enclosed inside a compact white base and accessible USB-C port",
+      "page": "pages/Self_Righting_Robot_2026.html",
+      "source": "page_image"
+    },
+    "assets/Self_Righting_Robot_2026/enclosure-first-fit.webp": {
+      "alt": "Early enclosure fit check with a Seeed XIAO board, Pololu switch and LiPo battery placed inside the printed shell",
+      "page": "pages/Self_Righting_Robot_2026.html",
+      "source": "page_image"
+    },
+    "assets/Self_Righting_Robot_2026/enclosure-iterations.webp": {
+      "alt": "Two printed enclosure revisions side by side on the workbench, showing changes to the shell and servo-mount lid",
+      "page": "pages/Self_Righting_Robot_2026.html",
+      "source": "page_image"
     }
   }
 }
