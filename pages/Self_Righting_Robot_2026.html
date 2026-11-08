@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Righting Robot (2026) - Gonzalo Builds</title>
+  <meta name="description" content="A tiny two-servo robot that learns to get back up. From an Onshape prototype to AI-assisted CAD, a compact electronics enclosure and MuJoCo-to-hardware reinforcement learning.">
+  <!-- Unpublished review draft. Remove noindex and add site navigation only after approval. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Gonzalo Graham">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../assets/Self_Righting_Robot_2026/project.css">
+</head>
+<body class="robot-project">
+  <main class="container">
+    <header class="header">
+      <a class="back-link" href="../index.html">&larr; All Sections</a>
+      <h1>Self-Righting Robot <span class="card-year">(2026)</span></h1>
+    </header>
+    <section class="media-list" aria-label="Project story">
+      <article class="content-item content-item--prose">
+        <p>I wanted to spend more time with reinforcement learning on a robot small enough to build in a few evenings. The idea was simple: knock it over and it gets itself back up. Two servo joints, a battery and an onboard controller. I started from <a class="file-link" href="https://homemadegarbage.com/rl13" target="_blank" rel="noopener noreferrer">Homemade Garbage&rsquo;s self-rising robot</a>, adapting the hardware and packaging along the way.</p>
+      </article>
+
+      <article class="content-item content-item--prose">
+        <h2>V1: make it work</h2>
+        <p>I designed the arm in Onshape, printed it in PLA and assembled the electronics on top of the base. Codex wrote the firmware and handled the simulation and training. It could get back up, but the battery, controller and wires were all hanging out. Very much a prototype.</p>
+      </article>
+
+      <article class="content-item">
+        <div class="robot-gallery robot-gallery--versions">
+          <figure class="media-figure">
+            <button class="robot-photo" type="button" aria-label="Enlarge V1 robot photograph">
+              <img class="media" src="../assets/Self_Righting_Robot_2026/v1-exposed-electronics.webp" width="1350" height="1800" alt="V1: white printed two-servo arm with battery, controller and loose wiring on the exposed base" loading="eager" decoding="async">
+            </button>
+            <figcaption class="media-caption">V1: everything on the outside.</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <button class="robot-photo" type="button" aria-label="Enlarge V2 robot photograph">
+              <img class="media" src="../assets/Self_Righting_Robot_2026/v2-enclosed-robot.webp" width="1350" height="1800" alt="V2: the assembled two-servo robot with its electronics enclosed inside a compact white base and accessible USB-C port" loading="eager" decoding="async">
+            </button>
+            <figcaption class="media-caption">V2: electronics tucked into the base.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="content-item content-item--prose">
+        <h2>V2: clean it up</h2>
+        <p>I hate wires, so I asked Codex to move the electronics into an enclosure underneath the robot. This was new for me: having AI work on the mechanical design. I supplied the CAD, reviewed the design, printed it, checked the fit and sent back photos and feedback. We went through three enclosure revisions.</p>
+        <p>The result has locating stops for the boards and battery, thinner walls, two self-tapping screws, an accessible USB-C port and a side-mounted power switch. I still did all the soldering and assembly, which was easily the fiddliest part. Moving the electronics also changed the center of gravity and IMU position, so we updated the simulation and retrained.</p>
+      </article>
+
+      <article class="content-item">
+        <div class="robot-gallery robot-gallery--enclosure">
+          <figure class="media-figure">
+            <button class="robot-photo" type="button" aria-label="Enlarge enclosure fit-check photograph">
+              <img class="media" src="../assets/Self_Righting_Robot_2026/enclosure-first-fit.webp" width="1350" height="1800" alt="Early enclosure fit check with a Seeed XIAO board, Pololu switch and LiPo battery placed inside the printed shell" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="media-caption">First fit check, before wiring.</figcaption>
+          </figure>
+          <figure class="media-figure">
+            <button class="robot-photo" type="button" aria-label="Enlarge printed enclosure revisions photograph">
+              <img class="media" src="../assets/Self_Righting_Robot_2026/enclosure-iterations.webp" width="1800" height="1350" alt="Two printed enclosure revisions side by side on the workbench, showing changes to the shell and servo-mount lid" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="media-caption">Print, test, give feedback, repeat.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="content-item content-item--prose">
+        <h2>From simulation to the desk</h2>
+        <p>A Seeed XIAO nRF52840 Sense reads its onboard IMU and runs a 4,994-parameter neural network at 50 Hz. Two PTK 7465 MG servos and a 500 mAh single-cell LiPo do the rest. Training uses MuJoCo and Stable-Baselines3 PPO, with varied floor friction, mass and servo dynamics. A small supervisor handles retries and straight-arm holding.</p>
+        <p>The servos don&rsquo;t report their angles, so the simulator includes limited torque, speed and command delay. Sometimes it needs another try to get up. That is part of the fun&mdash;the little movements make it feel surprisingly alive.</p>
+      </article>
+
+      <article class="content-item">
+        <div class="robot-shorts">
+          <figure class="media-figure">
+            <div class="embed-wrap robot-short"><iframe src="https://www.youtube.com/embed/OKmPyqthhMg?rel=0&amp;playsinline=1" title="Self-righting robot: real hardware recovery demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+            <figcaption class="media-caption"><a class="file-link" href="https://www.youtube.com/shorts/OKmPyqthhMg" target="_blank" rel="noopener noreferrer">Real robot</a></figcaption>
+          </figure>
+          <figure class="media-figure">
+            <div class="embed-wrap robot-short"><iframe src="https://www.youtube.com/embed/fXnTCDnUJCs?rel=0&amp;playsinline=1" title="Self-righting robot: simulated force disturbances and recovery in MuJoCo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+            <figcaption class="media-caption"><a class="file-link" href="https://www.youtube.com/shorts/fXnTCDnUJCs" target="_blank" rel="noopener noreferrer">MuJoCo simulation</a></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="content-item content-item--prose">
+        <p>What stuck with me was how much easier it became to refine the small details. I would normally have left this as a mess of wires. A custom PCB would be a good next step; there are still plenty of wires inside.</p>
+        <p>The <a class="file-link" href="https://github.com/ggoonnzzaallo/2dof_standing" target="_blank" rel="noopener noreferrer">CAD, BOM, firmware and training code are on GitHub</a>. I talk through the build and what it got me thinking about in the video below.</p>
+      </article>
+
+      <article class="content-item">
+        <div class="embed-wrap"><iframe src="https://www.youtube.com/embed/ZE8GtKm_3-w?start=367&amp;rel=0&amp;playsinline=1" title="Build walkthrough and thoughts on AI-assisted engineering, starting at the self-righting robot segment" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p class="media-caption robot-video-note"><a class="file-link" href="https://www.youtube.com/watch?v=ZE8GtKm_3-w&amp;t=367s" target="_blank" rel="noopener noreferrer">Build walkthrough</a> &mdash; starts at the robot segment, 6:07.</p>
+      </article>
+    </section>
+    <footer class="site-footer">
+      <nav class="social-nav social-nav--footer" aria-label="Social links">
+        <a class="social-btn social-btn--linkedin" href="https://www.linkedin.com/in/gonzaloesp/" target="_blank" rel="noopener noreferrer">
+          <span class="social-btn__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+          <span class="social-btn__text">Connect on LinkedIn</span>
+        </a>
+        <a class="social-btn social-btn--x" href="https://x.com/geepytee" target="_blank" rel="noopener noreferrer">
+          <span class="social-btn__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+          <span class="social-btn__text">Follow me on X</span>
+        </a>
+        <a class="social-btn social-btn--youtube" href="https://www.youtube.com/@geepytee" target="_blank" rel="noopener noreferrer">
+          <span class="social-btn__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+          <span class="social-btn__text">See my YouTube channel</span>
+        </a>
+      </nav>
+    </footer>
+  </main>
+  <dialog class="robot-lightbox" aria-label="Enlarged project photograph">
+    <button class="robot-lightbox__close" type="button" aria-label="Close enlarged photograph">&times;</button>
+    <img alt="">
+  </dialog>
+  <script>
+    const photoDialog = document.querySelector('.robot-lightbox');
+    const enlargedPhoto = photoDialog.querySelector('img');
+    for (const button of document.querySelectorAll('.robot-photo')) {
+      button.addEventListener('click', () => {
+        const photo = button.querySelector('img');
+        enlargedPhoto.src = photo.currentSrc || photo.src;
+        enlargedPhoto.alt = photo.alt;
+        photoDialog.showModal();
+        document.body.classList.add('lightbox-open');
+      });
+    }
+    photoDialog.querySelector('button').addEventListener('click', () => photoDialog.close());
+    photoDialog.addEventListener('click', event => {
+      if (event.target === photoDialog) photoDialog.close();
+    });
+    photoDialog.addEventListener('close', () => document.body.classList.remove('lightbox-open'));
+  </script>
+</body>
+</html>
