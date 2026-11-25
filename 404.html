@@ -18,7 +18,15 @@
     location.replace(path + ".html");
     return;
   }
-  location.replace("/");
+  // Let the shared tracker load before the timed redirect below.
+  var config = document.createElement("script");
+  config.src = "/posthog-config.js";
+  config.onload = function () {
+    var analytics = document.createElement("script");
+    analytics.src = "/posthog-analytics.js";
+    document.head.appendChild(analytics);
+  };
+  document.head.appendChild(config);
 })();
   </script>
   <meta http-equiv="refresh" content="3;url=/">
